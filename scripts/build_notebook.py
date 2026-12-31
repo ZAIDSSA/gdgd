@@ -50,7 +50,7 @@ print('مفتاح الجلسة موجود' if KEY else 'أضف GEMINI_API_KEY إ
 markdown('''## 2. Define the agent
 System prompt فيه: الدور، المهمة، السياق، القواعد، الصيغة، الأمثلة.
 Pydantic يتحقق من بنية الإجابة، لكنه لا يضمن صحة المعنى.
-النموذج الافتراضي Gemini 2.5 Flash، ويمكن تغيير GEMINI_MODEL إلى نموذج متاح في حسابك.
+النموذج الافتراضي Gemini 3.5 Flash-Lite، ويمكن تغيير GEMINI_MODEL إلى نموذج متاح في حسابك.
 ''')
 code('''import json, inspect
 from farraz.agent import SYSTEM_B, run_agent

@@ -92,7 +92,10 @@ def run_agent(request, key=None, provider=None):
                     result = {'error': 'مدخلات الأداة غير صالحة؛ صححها دون تخمين.'}
                 # A provider/network failure is raised rather than replaced by fake evidence.
                 trace.append({'step': calls, 'tool': name, 'input': arguments, 'result': result})
-            replies.append({'functionResponse': {'name': name, 'response': {'result': result}}})
+            response = {'name': name, 'response': {'result': result}}
+            if call.get('id'):
+                response['id'] = call['id']
+            replies.append({'functionResponse': response})
         contents.append({'role': 'user', 'parts': replies})
         if limit_reached:
             break

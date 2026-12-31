@@ -16,7 +16,7 @@ class Gemini:
         if not key:
             raise ProviderError('أضف مفتاح Gemini من إعداد الاتصال لتشغيل الوكيل الفعلي.', 503)
         self.key = key
-        self.model = model or os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')
+        self.model = model or os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite')
         self.embedding_model = os.getenv('GEMINI_EMBEDDING_MODEL', 'gemini-embedding-001')
 
     def request(self, path, payload=None):
@@ -48,7 +48,7 @@ class Gemini:
         return [item['values'] for item in result['embeddings']]
 
     def generate(self, contents, system, tools=None, schema=None):
-        config = {'temperature': 0.1, 'maxOutputTokens': 4096}
+        config = {'maxOutputTokens': 4096}
         if schema:
             config.update(responseMimeType='application/json', responseJsonSchema=schema)
         body = {'systemInstruction': {'parts': [{'text': system}]}, 'contents': contents,

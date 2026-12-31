@@ -36,7 +36,7 @@ TOOL_SPEC = {
     'prepare_ticket': (DraftInput, 'جهز مسودة بلاغ قابلة للتنزيل عندما يطلب المستخدم ذلك. لا ترسلها ولا تنشئ تذكرة في نظام خارجي.')}
 
 def declarations():
-    return [{'name': name, 'description': desc, 'parameters': model.model_json_schema()}
+    return [{'name': name, 'description': desc, 'parametersJsonSchema': model.model_json_schema()}
             for name, (model, desc) in TOOL_SPEC.items()]
 
 def execute(name, arguments, provider):

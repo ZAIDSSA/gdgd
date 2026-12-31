@@ -32,7 +32,7 @@ def health():
     # Configured does not mean a live provider call has been verified.
     return {'app': 'farraz', 'server_key_configured': bool(os.getenv('GEMINI_API_KEY')),
             'access_token_required': bool(os.getenv('FARRAZ_ACCESS_TOKEN')),
-            'model': os.getenv('GEMINI_MODEL', 'gemini-2.5-flash'),
+            'model': os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
             'tools': ['search_documents', 'assess_priority', 'ticket_status', 'prepare_ticket']}
 
 @app.get('/api/knowledge')
