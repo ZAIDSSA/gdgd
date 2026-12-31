@@ -82,4 +82,5 @@ async def chat(request: Request):
         # The UI gets no stack traces, request bodies, or credentials.
         raise HTTPException(500, 'حدث خطأ أثناء معالجة الطلب؛ أعد المحاولة.') from None
 
-app.mount('/', StaticFiles(directory=Path(__file__).resolve().parent.parent / 'public', html=True), name='public')
+if os.getenv('VERCEL') != '1':
+    app.mount('/', StaticFiles(directory=Path(__file__).resolve().parent.parent / 'public', html=True), name='public')
