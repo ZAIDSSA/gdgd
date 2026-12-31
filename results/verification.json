@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-31",
+  "python_tests": {"passed": 26, "failed": 0, "type": "offline contract and API tests"},
+  "notebook": {"schema_valid": true, "offline_cells_executed": true, "live_provider_cells_executed": false},
+  "frontend": {"javascript_syntax_valid": true, "dom_interaction_checks_passed": true, "real_browser_visual_check_completed": false, "note": "Headless Edge could not launch in this environment. DOM checks use an explicitly mocked chat response, not a live agent."},
+  "github_actions": {"run_id": 52896202416, "conclusion": "success", "url": "https://github.com/ZAIDSSA/gdgd/actions/runs/52896202416"},
+  "live_agent_test": {"executed": false, "reason": "A valid Gemini API key has not been supplied."},
+  "vercel_deployment": {"completed": false, "reason": "Existing Vercel token is invalid; device authorization is pending."}
+}

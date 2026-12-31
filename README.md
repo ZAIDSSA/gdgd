@@ -35,6 +35,8 @@
 
 ### على Google Colab
 
+**[افتح دفتر فرّاز في Colab](https://colab.research.google.com/github/ZAIDSSA/gdgd/blob/main/project.ipynb)**
+
 افتح `project.ipynb` في Colab، واحفظ نسخة في Drive. أضف `GEMINI_API_KEY` إلى Secrets وفعّل وصول الدفتر له، ثم شغّل الخلايا بالترتيب. الخلايا الأخيرة تشغّل خمس رسائل وتحفظ النتائج والأدوات في ملف، وتتيح تنزيله. احفظ الدفتر بعد التشغيل ليبقى الدليل الفعلي ضمن المخرجات.
 
 ### على جهازك
@@ -49,6 +51,8 @@ python -m uvicorn api.index:app --reload
 بدل إدخال المفتاح في المتصفح، يمكن تعريف `GEMINI_API_KEY` في بيئة الخادم. عرّف `FARRAZ_ACCESS_TOKEN` كذلك لحماية مفتاح خادم مشترك. لا تستخدم معلومات أشخاص حقيقيين. النموذج الافتراضي `gemini-2.5-flash`، ويمكن تغيير `GEMINI_MODEL` إلى نموذج متاح لحسابك ويدعم function calling وstructured output. نموذج التضمين الافتراضي `gemini-embedding-001`.
 
 ### اختبارات الكود
+
+**التحقق بتاريخ 31 ديسمبر 2026:** نجح 26 اختبار كود وHTTP محليًا، ونجح [تشغيل GitHub Actions](https://github.com/ZAIDSSA/gdgd/actions/runs/52896202416). اجتازت الواجهة فحوص DOM للتنقل والمصادر والمسودات وعدم حفظ المفتاح ومنع عرض النص كـHTML. تعذر إكمال فحص بصري بمتصفح فعلي في البيئة. راجع `results/verification.json` لحالة التحقق، بما فيها عدم تنفيذ اختبار Gemini الحي بعد.
 
 ```bash
 python -m unittest discover -s tests -v
