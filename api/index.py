@@ -11,6 +11,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 from farraz.agent import run_agent
+from farraz.embedded import run_embedded, MODEL
+from farraz.gateway import Gateway, gateway_token
 from farraz.knowledge import chunks
 from farraz.models import ChatInput
 from farraz.provider import ProviderError
@@ -28,12 +30,16 @@ async def headers(request, call_next):
     return response
 
 @app.get('/api/health')
-def health():
+def health(request: Request):
     # Configured does not mean a live provider call has been verified.
-    return {'app': 'farraz', 'server_key_configured': bool(os.getenv('GEMINI_API_KEY')),
+    embedded = os.getenv('FARRAZ_EMBEDDED','1' if os.getenv('VERCEL')=='1' else '0')=='1' and not os.getenv('GEMINI_API_KEY')
+    gateway = not embedded and bool(gateway_token(request)) and not os.getenv('GEMINI_API_KEY')
+    return {'app': 'farraz', 'server_key_configured': bool(os.getenv('GEMINI_API_KEY') or gateway or embedded),
+            'embedded': embedded,
+            'gateway_configured': gateway,
             'access_token_required': bool(os.getenv('FARRAZ_ACCESS_TOKEN')),
-            'model': os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
-            'tools': ['search_documents', 'assess_priority', 'ticket_status', 'prepare_ticket']}
+            'model': MODEL if embedded else Gateway.model if gateway else os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+            'tools': ['lookup_guide' if embedded else 'search_documents', 'assess_priority', 'ticket_status', 'prepare_ticket']}
 
 @app.get('/api/knowledge')
 def knowledge():
@@ -58,8 +64,10 @@ async def chat(request: Request):
     token = os.getenv('FARRAZ_ACCESS_TOKEN', '')
     if not own_key and token and not hmac.compare_digest(request.headers.get('x-access-token', ''), token):
         raise HTTPException(401, 'أدخل رمز وصول المشروع أو استخدم مفتاح Gemini الخاص بك.')
-    if not (own_key or server_key):
-        raise HTTPException(503, 'أضف مفتاح Gemini من إعداد الاتصال لتشغيل الوكيل.')
+    embedded = not own_key and health(request)['embedded']
+    gateway = gateway_token(request) if not (own_key or server_key or embedded) else None
+    if not (own_key or server_key or gateway or embedded):
+        raise HTTPException(503, 'ما فيه اتصال بالنموذج. تحقق من إعداد Vercel أو أدخل مفتاح Gemini.')
     address = request.client.host if request.client else 'unknown'
     with RATE_LOCK:
         now = time.monotonic()
@@ -74,7 +82,10 @@ async def chat(request: Request):
                 if not RATE[key] or RATE[key][-1] < now - 60:
                     RATE.pop(key, None)
     try:
-        result = await run_in_threadpool(run_agent, data, own_key or server_key)
+        if embedded:
+            return JSONResponse(await run_in_threadpool(run_embedded, data))
+        provider = Gateway(gateway) if gateway else None
+        result = await run_in_threadpool(run_agent, data, own_key or server_key, provider=provider)
         return JSONResponse(result)
     except ProviderError as error:
         raise HTTPException(error.status, str(error)) from None

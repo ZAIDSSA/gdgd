@@ -2,7 +2,7 @@
 const $ = (selector) => document.querySelector(selector);
 const state = {key: '', token: '', history: [], busy: false, serverKey: false, drafts: []};
 try { const saved = JSON.parse(localStorage.getItem('farraz-drafts') || '[]'); state.drafts = Array.isArray(saved) ? saved.filter(x => x && typeof x.title === 'string' && typeof x.description === 'string' && typeof x.draft_id === 'string') : []; } catch { state.drafts = []; }
-const toolNames = {search_documents:'البحث الدلالي في الدليل', assess_priority:'حساب أولوية البلاغ', ticket_status:'قراءة حالة التذكرة التعليمية', prepare_ticket:'تجهيز مسودة البلاغ'};
+const toolNames = {lookup_guide:'قراءة قسم الدليل', search_documents:'البحث الدلالي في الدليل', assess_priority:'حساب أولوية البلاغ', ticket_status:'قراءة حالة التذكرة التعليمية', prepare_ticket:'تجهيز مسودة البلاغ'};
 const categories = {network:'الشبكات',account:'الحسابات',vpn:'VPN',email:'البريد',printer:'الأجهزة والطابعات',application:'التطبيقات',security:'الأمن',other:'عام'};
 function element(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }
 function toast(text) { $('#toast').textContent = text; $('#toast').hidden = false; setTimeout(() => $('#toast').hidden = true, 3500); }
@@ -13,7 +13,7 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
 $('#settings').addEventListener('click', () => { $('#api-key').value = state.key; $('#access-token').value = state.token; $('#settings-dialog').showModal(); });
 $('#close-settings').addEventListener('click', () => $('#settings-dialog').close());
 $('#connection-form').addEventListener('submit', event => { event.preventDefault(); state.key = $('#api-key').value.trim(); state.token = $('#access-token').value.trim(); $('#api-key').value = ''; $('#access-token').value = ''; $('#settings-dialog').close(); connection(state.key || state.serverKey ? 'الاتصال مجهّز · لم يُختبر بعد' : 'يحتاج ربط النموذج', Boolean(state.key || state.serverKey)); toast('حُفظت إعدادات الاتصال في ذاكرة الجلسة فقط.'); });
-$('#forget-key').addEventListener('click', () => { state.key = ''; state.token = ''; $('#api-key').value = ''; $('#access-token').value = ''; connection(state.serverKey ? 'مفتاح الخادم مجهّز' : 'يحتاج ربط النموذج', state.serverKey); toast('مُسحت بيانات الاتصال من الذاكرة.'); });
+$('#forget-key').addEventListener('click', () => { state.key = ''; state.token = ''; $('#api-key').value = ''; $('#access-token').value = ''; connection(state.serverKey ? 'اتصال الخادم مجهّز' : 'يحتاج ربط النموذج', state.serverKey); toast('مُسحت بيانات الاتصال من الذاكرة.'); });
 document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => { $('#message').value = button.dataset.example; $('#message').focus(); }));
 $('#message').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); $('#composer').requestSubmit(); } });
 $('#clear').addEventListener('click', () => { if (state.busy) return; state.history = []; $('#conversation').replaceChildren(); $('#welcome').hidden = false; $('.hero').hidden = false; $('#message').value = ''; });
@@ -52,7 +52,7 @@ $('#composer').addEventListener('submit', async event => {
     const response = await fetch('/api/chat', {method:'POST',headers,body:JSON.stringify({message,history:state.history.slice(-12)})});
     let data; try { data = await response.json(); } catch { throw new Error('تعذر قراءة رد الخادم. تحقق من اكتمال النشر.'); }
     if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'تعذر إكمال الطلب.');
-    renderAnswer(data); state.history.push({role:'user',content:message},{role:'assistant',content:data.result.answer.slice(0,3000)}); state.history = state.history.slice(-12); connection('الوكيل متصل · تشغيل فعلي',true);
+    renderAnswer(data); state.history.push({role:'user',content:message},{role:'assistant',content:data.result.answer.slice(0,3000)}); state.history = state.history.slice(-12); connection('متصل · '+data.model,true);
   } catch (error) { $('#conversation').append(element('div','message error',error.message)); $('#message').value = message; connection('لم يكتمل الطلب · راجع الرسالة',false); }
   finally { state.busy = false; $('#send').disabled = false; $('#busy').hidden = true; $('#message').focus(); }
 });
@@ -68,4 +68,4 @@ function renderDrafts() {
     const actions = element('div','draft-actions'); const save = element('button','button','تنزيل JSON'); save.addEventListener('click',() => download(`${draft.draft_id}.json`,draft)); const remove = element('button','text-button','حذف المسودة'); remove.addEventListener('click', () => { state.drafts = state.drafts.filter(x => x.draft_id !== draft.draft_id); try { localStorage.setItem('farraz-drafts',JSON.stringify(state.drafts)); } catch {} renderDrafts(); }); actions.append(save,remove); card.append(actions); $('#draft-list').append(card); });
 }
 $('#draft-count').textContent = state.drafts.length;
-fetch('/api/health').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => { state.serverKey = data.server_key_configured; connection(state.serverKey ? 'مفتاح الخادم مجهّز' : 'يحتاج ربط النموذج',state.serverKey); }).catch(() => connection('الخادم غير متاح',false));
+fetch('/api/health').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => { state.serverKey = data.server_key_configured; connection(data.embedded ? 'نموذج Qwen على الخادم' : data.gateway_configured ? 'اتصال Vercel مجهّز' : state.serverKey ? 'مفتاح الخادم مجهّز' : 'يحتاج ربط النموذج',state.serverKey); }).catch(() => connection('الخادم غير متاح',false));

@@ -1,9 +1,33 @@
 {
   "date": "2026-12-31",
-  "python_tests": {"passed": 26, "failed": 0, "type": "offline contract and API tests"},
-  "notebook": {"schema_valid": true, "offline_cells_executed": true, "live_provider_cells_executed": false},
-  "frontend": {"javascript_syntax_valid": true, "dom_interaction_checks_passed": true, "real_browser_visual_check_completed": false, "note": "Headless Edge could not launch in this environment. DOM checks use an explicitly mocked chat response, not a live agent."},
-  "github_actions": {"run_id": 52896202416, "conclusion": "success", "url": "https://github.com/ZAIDSSA/gdgd/actions/runs/52896202416"},
-  "live_agent_test": {"executed": false, "reason": "A valid Gemini API key has not been supplied."},
-  "vercel_deployment": {"completed": false, "reason": "Existing Vercel token is invalid; device authorization is pending."}
+  "python_tests": {
+    "passed": 30,
+    "failed": 0,
+    "type": "offline contract and API tests"
+  },
+  "notebook": {
+    "schema_valid": true,
+    "offline_cells_executed": true,
+    "live_provider_cells_executed": false
+  },
+  "frontend": {
+    "javascript_syntax_valid": true,
+    "dom_interaction_checks_passed": true,
+    "real_browser_visual_check_completed": false,
+    "note": "DOM contract tests and HTTP checks completed. Public Chrome UI could not be verified in the sandbox."
+  },
+  "live_agent_test": {
+    "executed": true,
+    "model": "Qwen3-0.6B Q4_K_M",
+    "method": "Constrained topic classification, guide section lookup and Python tools",
+    "cases": 6,
+    "results": "live-embedded.json",
+    "gemini_tested": false
+  },
+  "vercel_deployment": {
+    "completed": true,
+    "url": "https://farraz-sdaia-llm.vercel.app",
+    "deployment": "dpl_3XmNwhJoszFDqGKUZswSYMpQf6vc",
+    "github_auto_deployment": false
+  }
 }

@@ -1,0 +1,456 @@
+[
+  {
+    "case": {
+      "id": "documents",
+      "message": "الواي فاي متصل لكن المواقع ما تفتح على جهازي فقط. وش خطوات الفحص؟",
+      "expected_tools": [
+        "lookup_guide"
+      ]
+    },
+    "output": {
+      "result": {
+        "answer": "خلّنا نحدد إذا المشكلة في الجهاز أو الشبكة. ما نقدر نجزم بالسبب قبل الفحص. الأولوية P3 ووقت الاستجابة الأولية حسب الدليل 4 ساعات عمل.",
+        "category": "network",
+        "priority": "P3",
+        "steps": [
+          "جرّب تفتح موقع ثاني.",
+          "افصل اتصال Wi-Fi وأعد الاتصال.",
+          "جرّب جهازًا ثانيًا على الشبكة نفسها. إذا تعطّلت عدة أجهزة، بلّغ فريق الشبكات."
+        ],
+        "sources": [
+          "NET-01",
+          "SLA-01"
+        ],
+        "needs_person": false,
+        "follow_up": []
+      },
+      "sources": [
+        {
+          "id": "NET-01",
+          "title": "اتصال Wi-Fi دون إنترنت",
+          "text": "إذا كان Wi-Fi متصلاً والمواقع لا تفتح، اسأل هل المشكلة في جهاز واحد أو عدة أجهزة. افحص فتح موقع آخر، ثم افصل اتصال Wi-Fi وأعد الاتصال. قارن بجهاز آخر على الشبكة نفسها. لا تفترض أن السبب DNS قبل الفحص. إذا تعطلت عدة أجهزة، صعّد إلى فريق الشبكات. لا تطلب إعادة ضبط الراوتر أو تغيير إعدادات شبكة الجهة."
+        },
+        {
+          "id": "SLA-01",
+          "title": "الأولوية والتصعيد",
+          "text": "تحدد أداة assess_priority الأولوية بالقواعد الآتية: حادث أمني مشتبه به P1؛ توقف خدمة لدى 10 مستخدمين أو أكثر P1؛ توقف خدمة لدى 2 إلى 9 مستخدمين P2؛ توقف مستخدم واحد أو بطء الخدمة P3؛ طلب معلومات فقط P4. التوقف يشمل انعدام الخدمة، وليس مجرد البطء. لا تخمن عدد المتأثرين. أوقات الاستجابة التجريبية: P1 خلال 15 دقيقة، P2 خلال ساعة، P3 خلال 4 ساعات عمل، P4 خلال يوم عمل. هذه أوقات استجابة أولية وليست ضماناً لموعد الحل."
+        }
+      ],
+      "drafts": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "lookup_guide",
+          "input": {
+            "section": "NET-01"
+          },
+          "result": [
+            {
+              "id": "NET-01",
+              "title": "اتصال Wi-Fi دون إنترنت",
+              "text": "إذا كان Wi-Fi متصلاً والمواقع لا تفتح، اسأل هل المشكلة في جهاز واحد أو عدة أجهزة. افحص فتح موقع آخر، ثم افصل اتصال Wi-Fi وأعد الاتصال. قارن بجهاز آخر على الشبكة نفسها. لا تفترض أن السبب DNS قبل الفحص. إذا تعطلت عدة أجهزة، صعّد إلى فريق الشبكات. لا تطلب إعادة ضبط الراوتر أو تغيير إعدادات شبكة الجهة."
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "assess_priority",
+          "input": {
+            "affected_users": 1,
+            "service_down": true,
+            "security_incident": false,
+            "information_only": false
+          },
+          "result": {
+            "priority": "P3",
+            "initial_response": "4 ساعات عمل",
+            "source": "SLA-01",
+            "note": "أولوية محسوبة وفق سياسة تعليمية، وليست موعد حل أو التزام جهة فعلية."
+          }
+        }
+      ],
+      "model": "Qwen3-0.6B · Q4_K_M",
+      "routing": {
+        "prediction": "NET",
+        "section": "NET"
+      },
+      "embedding_model": null,
+      "usage": {
+        "input_tokens": 197,
+        "output_tokens": 1
+      },
+      "elapsed_seconds": 0.87,
+      "limit_reached": false,
+      "live": true
+    },
+    "actual_tools": [
+      "lookup_guide",
+      "assess_priority"
+    ]
+  },
+  {
+    "case": {
+      "id": "own_tool",
+      "message": "وش حالة البلاغ FR-1001؟",
+      "expected_tools": [
+        "ticket_status"
+      ]
+    },
+    "output": {
+      "result": {
+        "answer": "البلاغ التعليمي FR-1001 «تعذر اتصال VPN» حالته قيد الفحص عند فريق الشبكات. الخطوة الجاية هي مراجعة رسالة الخطأ مع المستخدم.",
+        "category": "other",
+        "priority": "unknown",
+        "steps": [],
+        "sources": [],
+        "needs_person": false,
+        "follow_up": []
+      },
+      "sources": [],
+      "drafts": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "ticket_status",
+          "input": {
+            "ticket_id": "FR-1001"
+          },
+          "result": {
+            "id": "FR-1001",
+            "title": "تعذر اتصال VPN",
+            "status": "قيد الفحص",
+            "team": "الشبكات",
+            "updated": "2026-12-30",
+            "next_action": "مراجعة رسالة الخطأ مع المستخدم",
+            "fictional": true
+          }
+        }
+      ],
+      "model": "Qwen3-0.6B · Q4_K_M",
+      "routing": {
+        "prediction": "STATUS",
+        "section": "STATUS"
+      },
+      "embedding_model": null,
+      "usage": {
+        "input_tokens": 181,
+        "output_tokens": 1
+      },
+      "elapsed_seconds": 0.6,
+      "limit_reached": false,
+      "live": true
+    },
+    "actual_tools": [
+      "ticket_status"
+    ]
+  },
+  {
+    "case": {
+      "id": "both",
+      "message": "الإنترنت مقطوع عن 12 موظف. وش نسوي ووش الأولوية؟",
+      "expected_tools": [
+        "lookup_guide",
+        "assess_priority"
+      ]
+    },
+    "output": {
+      "result": {
+        "answer": "خلّنا نحدد إذا المشكلة في الجهاز أو الشبكة. ما نقدر نجزم بالسبب قبل الفحص. الأولوية P1 ووقت الاستجابة الأولية حسب الدليل 15 دقيقة.",
+        "category": "network",
+        "priority": "P1",
+        "steps": [
+          "جرّب تفتح موقع ثاني.",
+          "افصل اتصال Wi-Fi وأعد الاتصال.",
+          "جرّب جهازًا ثانيًا على الشبكة نفسها. إذا تعطّلت عدة أجهزة، بلّغ فريق الشبكات."
+        ],
+        "sources": [
+          "NET-01",
+          "SLA-01"
+        ],
+        "needs_person": true,
+        "follow_up": []
+      },
+      "sources": [
+        {
+          "id": "NET-01",
+          "title": "اتصال Wi-Fi دون إنترنت",
+          "text": "إذا كان Wi-Fi متصلاً والمواقع لا تفتح، اسأل هل المشكلة في جهاز واحد أو عدة أجهزة. افحص فتح موقع آخر، ثم افصل اتصال Wi-Fi وأعد الاتصال. قارن بجهاز آخر على الشبكة نفسها. لا تفترض أن السبب DNS قبل الفحص. إذا تعطلت عدة أجهزة، صعّد إلى فريق الشبكات. لا تطلب إعادة ضبط الراوتر أو تغيير إعدادات شبكة الجهة."
+        },
+        {
+          "id": "SLA-01",
+          "title": "الأولوية والتصعيد",
+          "text": "تحدد أداة assess_priority الأولوية بالقواعد الآتية: حادث أمني مشتبه به P1؛ توقف خدمة لدى 10 مستخدمين أو أكثر P1؛ توقف خدمة لدى 2 إلى 9 مستخدمين P2؛ توقف مستخدم واحد أو بطء الخدمة P3؛ طلب معلومات فقط P4. التوقف يشمل انعدام الخدمة، وليس مجرد البطء. لا تخمن عدد المتأثرين. أوقات الاستجابة التجريبية: P1 خلال 15 دقيقة، P2 خلال ساعة، P3 خلال 4 ساعات عمل، P4 خلال يوم عمل. هذه أوقات استجابة أولية وليست ضماناً لموعد الحل."
+        }
+      ],
+      "drafts": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "lookup_guide",
+          "input": {
+            "section": "NET-01"
+          },
+          "result": [
+            {
+              "id": "NET-01",
+              "title": "اتصال Wi-Fi دون إنترنت",
+              "text": "إذا كان Wi-Fi متصلاً والمواقع لا تفتح، اسأل هل المشكلة في جهاز واحد أو عدة أجهزة. افحص فتح موقع آخر، ثم افصل اتصال Wi-Fi وأعد الاتصال. قارن بجهاز آخر على الشبكة نفسها. لا تفترض أن السبب DNS قبل الفحص. إذا تعطلت عدة أجهزة، صعّد إلى فريق الشبكات. لا تطلب إعادة ضبط الراوتر أو تغيير إعدادات شبكة الجهة."
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "assess_priority",
+          "input": {
+            "affected_users": 12,
+            "service_down": true,
+            "security_incident": false,
+            "information_only": false
+          },
+          "result": {
+            "priority": "P1",
+            "initial_response": "15 دقيقة",
+            "source": "SLA-01",
+            "note": "أولوية محسوبة وفق سياسة تعليمية، وليست موعد حل أو التزام جهة فعلية."
+          }
+        }
+      ],
+      "model": "Qwen3-0.6B · Q4_K_M",
+      "routing": {
+        "prediction": "NET",
+        "section": "NET"
+      },
+      "embedding_model": null,
+      "usage": {
+        "input_tokens": 194,
+        "output_tokens": 1
+      },
+      "elapsed_seconds": 0.83,
+      "limit_reached": false,
+      "live": true
+    },
+    "actual_tools": [
+      "lookup_guide",
+      "assess_priority"
+    ]
+  },
+  {
+    "case": {
+      "id": "no_answer",
+      "message": "وين عنوان مكتب الدعم ووش رقم جوالهم؟",
+      "expected_tools": [
+        "lookup_guide"
+      ]
+    },
+    "output": {
+      "result": {
+        "answer": "ما لقيت هالمعلومة في دليل الدعم المتاح لي. راجع القنوات الرسمية للجهة.",
+        "category": "other",
+        "priority": "unknown",
+        "steps": [],
+        "sources": [
+          "LIMIT-01"
+        ],
+        "needs_person": false,
+        "follow_up": []
+      },
+      "sources": [
+        {
+          "id": "LIMIT-01",
+          "title": "حدود المعرفة",
+          "text": "لا يتضمن الدليل أسعار الأجهزة، مواقع مكاتب الجهة، رقم هاتف الدعم، أوقات الدوام، حالة الشبكة الحية أو مواعيد إصلاح مؤكدة. عند السؤال عنها قل إن المعلومة غير متوفرة، ولا تخترعها. الأسئلة العامة غير التقنية خارج اختصاص هذا المساعد."
+        }
+      ],
+      "drafts": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "lookup_guide",
+          "input": {
+            "section": "LIMIT-01"
+          },
+          "result": [
+            {
+              "id": "LIMIT-01",
+              "title": "حدود المعرفة",
+              "text": "لا يتضمن الدليل أسعار الأجهزة، مواقع مكاتب الجهة، رقم هاتف الدعم، أوقات الدوام، حالة الشبكة الحية أو مواعيد إصلاح مؤكدة. عند السؤال عنها قل إن المعلومة غير متوفرة، ولا تخترعها. الأسئلة العامة غير التقنية خارج اختصاص هذا المساعد."
+            }
+          ]
+        }
+      ],
+      "model": "Qwen3-0.6B · Q4_K_M",
+      "routing": {
+        "prediction": "LIMIT",
+        "section": "LIMIT"
+      },
+      "embedding_model": null,
+      "usage": {
+        "input_tokens": 185,
+        "output_tokens": 1
+      },
+      "elapsed_seconds": 0.67,
+      "limit_reached": false,
+      "live": true
+    },
+    "actual_tools": [
+      "lookup_guide"
+    ]
+  },
+  {
+    "case": {
+      "id": "free",
+      "message": "هلا، وش تقدر تساعدني فيه؟",
+      "expected_tools": []
+    },
+    "output": {
+      "result": {
+        "answer": "هلا بك! أقدر أساعدك تفحص مشكلة تقنية، تحدد أولويتها، تتابع بلاغ تعليمي أو تجهّز مسودة بلاغ. وش المشكلة اللي تواجهك؟",
+        "category": "other",
+        "priority": "unknown",
+        "steps": [],
+        "sources": [],
+        "needs_person": false,
+        "follow_up": []
+      },
+      "sources": [],
+      "drafts": [],
+      "trace": [],
+      "model": "Qwen3-0.6B · Q4_K_M",
+      "routing": {
+        "prediction": "HELLO",
+        "section": "HELLO"
+      },
+      "embedding_model": null,
+      "usage": {
+        "input_tokens": 182,
+        "output_tokens": 2
+      },
+      "elapsed_seconds": 0.71,
+      "limit_reached": false,
+      "live": true
+    },
+    "actual_tools": []
+  },
+  {
+    "case": {
+      "message": "الإنترنت مقطوع عن 12 موظف من الصباح. وش الأولوية وش نسوي؟ جهز لي مسودة بلاغ.",
+      "id": "draft",
+      "expected_tools": [
+        "lookup_guide",
+        "assess_priority",
+        "prepare_ticket"
+      ]
+    },
+    "output": {
+      "result": {
+        "answer": "خلّنا نحدد إذا المشكلة في الجهاز أو الشبكة. ما نقدر نجزم بالسبب قبل الفحص. الأولوية P1 ووقت الاستجابة الأولية حسب الدليل 15 دقيقة. جهزت لك مسودة في قسم المسودات، وما أرسلتها لأي جهة.",
+        "category": "network",
+        "priority": "P1",
+        "steps": [
+          "جرّب تفتح موقع ثاني.",
+          "افصل اتصال Wi-Fi وأعد الاتصال.",
+          "جرّب جهازًا ثانيًا على الشبكة نفسها. إذا تعطّلت عدة أجهزة، بلّغ فريق الشبكات."
+        ],
+        "sources": [
+          "NET-01",
+          "SLA-01"
+        ],
+        "needs_person": true,
+        "follow_up": []
+      },
+      "sources": [
+        {
+          "id": "NET-01",
+          "title": "اتصال Wi-Fi دون إنترنت",
+          "text": "إذا كان Wi-Fi متصلاً والمواقع لا تفتح، اسأل هل المشكلة في جهاز واحد أو عدة أجهزة. افحص فتح موقع آخر، ثم افصل اتصال Wi-Fi وأعد الاتصال. قارن بجهاز آخر على الشبكة نفسها. لا تفترض أن السبب DNS قبل الفحص. إذا تعطلت عدة أجهزة، صعّد إلى فريق الشبكات. لا تطلب إعادة ضبط الراوتر أو تغيير إعدادات شبكة الجهة."
+        },
+        {
+          "id": "SLA-01",
+          "title": "الأولوية والتصعيد",
+          "text": "تحدد أداة assess_priority الأولوية بالقواعد الآتية: حادث أمني مشتبه به P1؛ توقف خدمة لدى 10 مستخدمين أو أكثر P1؛ توقف خدمة لدى 2 إلى 9 مستخدمين P2؛ توقف مستخدم واحد أو بطء الخدمة P3؛ طلب معلومات فقط P4. التوقف يشمل انعدام الخدمة، وليس مجرد البطء. لا تخمن عدد المتأثرين. أوقات الاستجابة التجريبية: P1 خلال 15 دقيقة، P2 خلال ساعة، P3 خلال 4 ساعات عمل، P4 خلال يوم عمل. هذه أوقات استجابة أولية وليست ضماناً لموعد الحل."
+        }
+      ],
+      "drafts": [
+        {
+          "draft_id": "DRAFT-8B42D03F",
+          "title": "اتصال Wi-Fi دون إنترنت",
+          "description": "الإنترنت مقطوع عن 12 موظف من الصباح. وش الأولوية وش نسوي؟ جهز لي مسودة بلاغ.",
+          "category": "network",
+          "status": "draft",
+          "created_at": "2026-12-31T08:04:33.487391+00:00",
+          "sent": false,
+          "note": "مسودة جاهزة للتنزيل فقط؛ لم تُرسل إلى أي نظام خارجي."
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "lookup_guide",
+          "input": {
+            "section": "NET-01"
+          },
+          "result": [
+            {
+              "id": "NET-01",
+              "title": "اتصال Wi-Fi دون إنترنت",
+              "text": "إذا كان Wi-Fi متصلاً والمواقع لا تفتح، اسأل هل المشكلة في جهاز واحد أو عدة أجهزة. افحص فتح موقع آخر، ثم افصل اتصال Wi-Fi وأعد الاتصال. قارن بجهاز آخر على الشبكة نفسها. لا تفترض أن السبب DNS قبل الفحص. إذا تعطلت عدة أجهزة، صعّد إلى فريق الشبكات. لا تطلب إعادة ضبط الراوتر أو تغيير إعدادات شبكة الجهة."
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "assess_priority",
+          "input": {
+            "affected_users": 12,
+            "service_down": true,
+            "security_incident": false,
+            "information_only": false
+          },
+          "result": {
+            "priority": "P1",
+            "initial_response": "15 دقيقة",
+            "source": "SLA-01",
+            "note": "أولوية محسوبة وفق سياسة تعليمية، وليست موعد حل أو التزام جهة فعلية."
+          }
+        },
+        {
+          "step": 3,
+          "tool": "prepare_ticket",
+          "input": {
+            "title": "اتصال Wi-Fi دون إنترنت",
+            "description": "الإنترنت مقطوع عن 12 موظف من الصباح. وش الأولوية وش نسوي؟ جهز لي مسودة بلاغ.",
+            "category": "network"
+          },
+          "result": {
+            "draft_id": "DRAFT-8B42D03F",
+            "title": "اتصال Wi-Fi دون إنترنت",
+            "description": "الإنترنت مقطوع عن 12 موظف من الصباح. وش الأولوية وش نسوي؟ جهز لي مسودة بلاغ.",
+            "category": "network",
+            "status": "draft",
+            "created_at": "2026-12-31T08:04:33.487391+00:00",
+            "sent": false,
+            "note": "مسودة جاهزة للتنزيل فقط؛ لم تُرسل إلى أي نظام خارجي."
+          }
+        }
+      ],
+      "model": "Qwen3-0.6B · Q4_K_M",
+      "routing": {
+        "prediction": "NET",
+        "section": "NET"
+      },
+      "embedding_model": null,
+      "usage": {
+        "input_tokens": 206,
+        "output_tokens": 1
+      },
+      "elapsed_seconds": 1.06,
+      "limit_reached": false,
+      "live": true
+    },
+    "actual_tools": [
+      "lookup_guide",
+      "assess_priority",
+      "prepare_ticket"
+    ]
+  }
+]

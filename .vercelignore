@@ -1,0 +1,15 @@
+private/
+.env*
+__pycache__/
+*.pyc
+.venv/
+.deps/
+.ipynb_checkpoints/
+project.ipynb
+tests/
+docs/
+results/
+scripts/
+start-local.cmd
+.github/
+
