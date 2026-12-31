@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102e2a">
+  <meta name="description" content="فرّاز: وكيل ذكي لفهم بلاغات الدعم التقني، البحث في الدليل وتجهيز مسودة البلاغ. مشروع زايد الدوسري ضمن أكاديمية سدايا.">
+  <title>فرّاز | من وصف المشكلة إلى الخطوة الصحيحة</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="فرّاز الرئيسية"><span class="brand-icon">ف</span><span>فرّاز<small>مساعد الدعم التقني</small></span></a>
+    <div class="side-caption">مساحة العمل</div>
+    <nav aria-label="التنقل"><button class="nav active" data-view="chat"><span>◈</span> المساعد الذكي</button><button class="nav" data-view="knowledge"><span>▤</span> دليل الدعم <b>11</b></button><button class="nav" data-view="drafts"><span>▣</span> مسودات البلاغات <b id="draft-count">0</b></button></nav>
+    <div class="side-note"><span class="small-icon">✦</span><strong>يفهم، يبحث، ثم يجيب.</strong><p>وكيل يختار أدواته، وإجاباته مرتبطة بمصادر يمكن مراجعتها.</p><div class="tool-pills"><span>بحث دلالي</span><span>4 أدوات</span></div></div>
+    <div class="sidebar-bottom"><span class="avatar">ز</span><div>زايد الدوسري<small>مشروع أكاديمية سدايا</small></div><span class="tiny-label">2026</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">مساحة العمل <span>/</span> <strong id="page-title">المساعد الذكي</strong></div><div class="top-actions"><span id="connection" class="connection"><i></i> يحتاج ربط النموذج</span><button id="settings" class="button light">إعداد الاتصال <span>⚙</span></button></div></header>
+    <section id="chat-view" class="view">
+      <div class="hero"><div class="eyebrow"><span></span> الدعم يبدأ بفهم المشكلة</div><h1>وش المشكلة؟<br><span>خلّنا نفهمها سوا.</span></h1><p>صف اللي صار بطريقتك. فرّاز يبحث في دليل الدعم،<br class="desktop"> يحدد الخطوة المناسبة، ويساعدك تجهّز بلاغ واضح.</p></div>
+      <div id="welcome"><div class="section-label"><span>جرّب تبدأ بأحد الأمثلة</span><span class="muted">أو اكتب مشكلتك بالأسفل</span></div>
+      <div class="examples">
+        <button class="example" data-example="الواي فاي متصل، لكن المواقع ما تفتح على جهازي فقط. وش الخطوات؟"><span class="example-icon">⌁</span><strong>متصل، بس ما فيه إنترنت</strong><p>اعرف من وين تبدأ فحص الاتصال</p><span class="card-arrow">↖</span></button>
+        <button class="example" data-example="وش حالة البلاغ FR-1001؟"><span class="example-icon amber">▤</span><strong>وش صار على بلاغي؟</strong><p>تابع تذكرة من البيانات التعليمية</p><span class="card-arrow">↖</span></button>
+        <button class="example" data-example="الإنترنت مقطوع عن 12 موظف من الصباح. وش الأولوية وش نسوي؟ جهز لي مسودة بلاغ."><span class="example-icon violet">⚑</span><strong>العطل عند الفريق كله</strong><p>حدّد الأولوية وجهّز مسودة البلاغ</p><span class="card-arrow">↖</span></button>
+      </div><div class="flow-strip"><span>01 <b>افهم الوصف</b></span><span class="flow-arrow">←</span><span>02 <b>ابحث واستخدم الأدوات</b></span><span class="flow-arrow">←</span><span>03 <b>خطوات بمصادرها</b></span></div></div>
+      <div id="conversation" class="conversation" aria-live="polite"></div>
+      <div id="busy" class="busy" hidden><span class="spinner"></span><span>الوكيل يعالج البلاغ ويختار أدواته…</span></div>
+      <div class="composer-wrap"><form id="composer"><label for="message" class="sr-only">اكتب مشكلتك</label><textarea id="message" rows="2" maxlength="3000" placeholder="مثلاً: الواي فاي متصل بس المواقع ما تفتح، والمشكلة بدأت اليوم…" required></textarea><div class="composer-bottom"><span><span class="green-dot"></span> نص فقط · لا تشارك كلمات مرور أو رموز تحقق</span><button id="send" type="submit">إرسال <span>↑</span></button></div></form><div class="under-composer"><span>المصادر والتذاكر تعليمية. فرّاز لا يتصل بجهازك ولا ينفّذ تغييرات عليه.</span><button id="clear">محادثة جديدة</button></div></div>
+    </section>
+    <section id="knowledge-view" class="view secondary" hidden><div class="eyebrow">قاعدة المعرفة</div><h1>دليل واضح.<br><span>إجابة لها مرجع.</span></h1><p>إجراءات تعليمية لجهة افتراضية، يبحث فيها الوكيل باستخدام Google embeddings.</p><div id="knowledge-list" class="knowledge-list"></div></section>
+    <section id="drafts-view" class="view secondary" hidden><div class="eyebrow">جهّز قبل التصعيد</div><h1>مسودات البلاغات</h1><p>مسودات محفوظة في هذا المتصفح فقط. لم تُرسل إلى أي نظام دعم خارجي.</p><div id="draft-list"></div></section>
+    <footer><span>إعداد <strong>زايد عبد الرحمن الدوسري</strong></span><span>Building Applications on Large Language Models · <a href="https://github.com/SDAIAAcademy" target="_blank" rel="noopener">@SDAIAAcademy</a></span></footer>
+  </main>
+</div>
+<dialog id="settings-dialog"><form id="connection-form"><button type="button" id="close-settings" class="close" aria-label="إغلاق">×</button><div class="eyebrow">اتصال فعلي بالنموذج</div><h2>خلّ الوكيل يبدأ شغله.</h2><p>استخدم مفتاح Gemini من Google AI Studio. المفتاح يبقى في ذاكرة الصفحة، ولا نحفظه في المتصفح أو سجل المحادثة. يُرسل عبر الخادم إلى Google لمعالجة طلباتك.</p><label for="api-key">مفتاح Gemini API</label><input id="api-key" type="password" autocomplete="off" placeholder="مفتاحك من Google AI Studio" maxlength="256"><label for="access-token">رمز وصول المشروع <span class="muted">(إذا فعّله صاحب المشروع)</span></label><input id="access-token" type="password" autocomplete="off"><p class="settings-tip">إذا كان مفتاح الخادم مجهزًا، اترك حقل المفتاح فارغًا. ظهور «الاتصال مجهّز» لا يعني أن المزود اجتاز اختبارًا حيًا؛ أول رسالة تتحقق من التشغيل.</p><div class="dialog-actions"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">الحصول على مفتاح ↗</a><button class="button primary" type="submit">حفظ للجلسة</button></div><button type="button" id="forget-key" class="text-button">مسح بيانات الاتصال من الذاكرة</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
