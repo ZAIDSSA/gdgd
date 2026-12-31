@@ -41,6 +41,8 @@
 
 ### على جهازك
 
+على Windows افتح `start-local.cmd` بنقرتين واترك نافذة التشغيل مفتوحة. يبدأ السيرفر على `http://127.0.0.1:8765`؛ إغلاق النافذة يوقفه. يثبت المتطلبات داخل بيئة محلية عند الحاجة. يمكن كذلك تشغيل `python scripts/run_local.py` من الطرفية.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m uvicorn api.index:app --reload
